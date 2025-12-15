@@ -33,21 +33,12 @@ export default function TodoItem({ todo, groups, setGroups, activeGroup }) {
   return (
     <div className="flex gap-6 mt-5 items-center justify-between">
       {isEditing ? (
-        <input
-          value={editText}
-          onChange={e => setEditText(e.target.value)}
-          className="border px-2 py-1 rounded flex-1"
-        />
-      ) : (
-        <span className="bg-gray-500">{todo.done ? "[X]" : "[ ]"} {todo.text}</span>
-      )}
+        <input value={editText} onChange={e => setEditText(e.target.value)} className="border px-2 py-1 rounded flex-1"/>
+      ) : (<span className="bg-gray-500">{todo.done ? "[X]" : "[ ]"} {todo.text}</span>)}
 
       <div>
         {isEditing ? (
-          <button
-            className="px-1 py-0 bg-green-400 mr-1 rounded text-[13px]"
-            onClick={saveEdit}
-          >
+          <button className="px-1 py-0 bg-green-400 mr-1 rounded text-[13px]" onClick={saveEdit}>
             Save
           </button>
         ) : (
